@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: fct_unit_actuals_vs_target
+    description: "One row per unit, month and data item: target, actual, hit or miss."
+    columns:
+      - name: unit
+        data_tests:
+          - not_null
+      - name: reporting_month
+        data_tests:
+          - not_null
+      - name: data_item
+        data_tests:
+          - not_null
+      - name: status
+        data_tests:
+          - accepted_values:
+              values: ['hit', 'miss']
+              config:
+                severity: warn
+
+  - name: stg_test_unit__actuals
+    description: "Reshaped actuals for one unit: four standard columns."
+    columns:
+      - name: unit
+        data_tests:
+          - not_null
+      - name: reporting_month
+        data_tests:
+          - not_null
+      - name: data_item
+        data_tests:
+          - not_null

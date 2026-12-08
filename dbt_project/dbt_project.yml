@@ -1,0 +1,12 @@
+name: mea_dbt
+version: "1.0.0"
+config-version: 2
+profile: mea_dbt
+model-paths: ["models"]
+
+models:
+  mea_dbt:
+    +materialized: table
+
+data_tests:
+  +store_failures: true

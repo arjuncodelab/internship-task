@@ -1,0 +1,49 @@
+version: 2
+
+sources:
+  - name: mea
+    database: mea_agreement
+    tables:
+      - name: agreements
+        identifier: "{{ var('mea_table', 'agreements') }}"
+        description: "MEA rows as loaded by ingest_mea.py. The table name can be switched with --vars mea_table."
+        loaded_at_field: ingested_at
+        freshness:
+          warn_after: {count: 25, period: hour}
+          error_after: {count: 49, period: hour}
+        columns:
+          - name: unit
+            description: "Blank means a blank row was loaded."
+            data_tests:
+              - not_null
+              - dbt_expectations.expect_column_values_to_not_be_in_set:
+                  value_set: ['', ' ']
+          - name: reporting_month
+            description: "Blank means the month is missing."
+            data_tests:
+              - not_null
+              - dbt_expectations.expect_column_values_to_not_be_in_set:
+                  value_set: ['', ' ']
+          - name: data_item
+            description: "Blank means the data item is missing."
+            data_tests:
+              - not_null
+              - dbt_expectations.expect_column_values_to_not_be_in_set:
+                  value_set: ['', ' ']
+          - name: owner
+            description: "Blank means the owner is missing."
+            data_tests:
+              - not_null
+              - dbt_expectations.expect_column_values_to_not_be_in_set:
+                  value_set: ['', ' ']
+          - name: monthly_target
+            description: "Blank means the target is missing."
+            data_tests:
+              - not_null
+              - dbt_expectations.expect_column_values_to_not_be_in_set:
+                  value_set: ['', ' ']
+
+  - name: unit_fake
+    database: mea_agreement
+    tables:
+      - name: test_unit_actuals
